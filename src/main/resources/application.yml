@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: mcp-for-spring-petclinic-microservices
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen3.5:2b
+          temperature: 0.99
+    mcp:
+      server:
+        name: reactive-tools-server
+        instructions: "Reactive MCP server providing system time, health checks, and async tools."
+        version: 1.0.0
+        protocol: MODERN   # STREAMABLE, STATELESS or SSE
+        type: SYNC
+        modern:
+          mcp-endpoint: /mcp
+
+app:
+  endpoints:
+    ollama-url: http://localhost:11434
+    services:
+      customers: http://localhost:8081/api-docs
+      visits: http://localhost:8082/api-docs
+      vets: http://localhost:8083/api-docs
+      genai: http://localhost:8084/api-docs
+
+logging:
+  level:
+    org.springframework.ai.mcp: DEBUG
